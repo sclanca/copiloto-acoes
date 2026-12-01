@@ -1,4 +1,4 @@
-import csv, io, json, os, urllib.request
+import csv, io, json, os, urllib.request, urllib.parse, time
 from pathlib import Path
 from datetime import datetime, timezone
 from statistics import mean, pstdev
@@ -7,18 +7,54 @@ DATA=ROOT/'data'
 SYMS=['AMZN','TSLA','GOOGL','MU','NVDA','CRWV','BE','RBRK','SMMT','VSAT','NIO','MSFT','META','PLTR','AVGO']
 START=10000.0
 
+
 def fetch(symbol):
-    url=f'https://stooq.com/q/d/l/?s={symbol.lower()}.us&i=d'
-    req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
-    with urllib.request.urlopen(req,timeout=18) as resp: raw=resp.read().decode('utf-8-sig')
-    rows=list(csv.DictReader(io.StringIO(raw)))
-    print(f"DIAGNOSTICO {symbol}: {len(rows)} linhas; resposta={raw[:180]!r}")
-    out=[]
-    for r in rows[-110:]:
-        try: out.append({'date':r['Date'],'open':float(r['Open']),'high':float(r['High']),'low':float(r['Low']),'close':float(r['Close']),'volume':float(r['Volume'])})
-        except (ValueError,KeyError): pass
-    if len(out)<65: raise ValueError('Histórico insuficiente')
+    api_key = os.environ.get("TWELVE_DATA_API_KEY")
+    if not api_key:
+        raise ValueError("Chave TWELVE_DATA_API_KEY não configurada")
+
+    params = urllib.parse.urlencode({
+        "symbol": symbol,
+        "interval": "1day",
+        "outputsize": 110,
+        "apikey": api_key,
+        "format": "JSON"
+    })
+
+    url = "https://api.twelvedata.com/time_series?" + params
+    req = urllib.request.Request(
+        url, headers={"User-Agent": "Copiloto-Acoes/1.0"}
+    )
+
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    if data.get("status") == "error" or "values" not in data:
+        raise ValueError(
+            f"Twelve Data: {data.get('message', 'Resposta sem preços')}"
+        )
+
+    out = []
+    for r in reversed(data["values"]):
+        try:
+            out.append({
+                "date": r["datetime"][:10],
+                "open": float(r["open"]),
+                "high": float(r["high"]),
+                "low": float(r["low"]),
+                "close": float(r["close"]),
+                "volume": float(r["volume"])
+            })
+        except (ValueError, KeyError, TypeError):
+            continue
+
+    if len(out) < 65:
+        raise ValueError(
+            f"Histórico insuficiente: {len(out)} sessões válidas"
+        )
+
     return out
+
 
 def ema(values,n):
     a=2/(n+1); v=values[0]
@@ -52,6 +88,7 @@ def run():
     DATA.mkdir(exist_ok=True)
     state=load(); reports=[]; bars={}; errors=[]
     for sym in SYMS:
+                time.sleep(9)
         try:
             rows=fetch(sym); bars[sym]=rows; reports.append({'ticker':sym,**indicators(rows),'source':'Stooq daily CSV; dados gratuitos, potencialmente atrasados'})
         except Exception as e: errors.append({'ticker':sym,'error':str(e)[:140]})
