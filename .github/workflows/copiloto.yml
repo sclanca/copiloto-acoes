@@ -1,0 +1,44 @@
+name: Copiloto de Acoes
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 23 * * 1-5'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: copiloto-diario
+  cancel-in-progress: false
+
+jobs:
+  executar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Obter ficheiros
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Executar scanner
+        run: python engine.py
+
+      - name: Guardar resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state.json data/latest.json docs/data/latest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualizar dados do Copiloto"
+            git push
+          else
+            echo "Sem novos dados para guardar"
+          fi
