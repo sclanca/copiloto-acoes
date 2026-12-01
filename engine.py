@@ -12,6 +12,7 @@ def fetch(symbol):
     req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
     with urllib.request.urlopen(req,timeout=18) as resp: raw=resp.read().decode('utf-8-sig')
     rows=list(csv.DictReader(io.StringIO(raw)))
+    print(f"DIAGNOSTICO {symbol}: {len(rows)} linhas; resposta={raw[:180]!r}")
     out=[]
     for r in rows[-110:]:
         try: out.append({'date':r['Date'],'open':float(r['Open']),'high':float(r['High']),'low':float(r['Low']),'close':float(r['Close']),'volume':float(r['Volume'])})
