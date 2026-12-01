@@ -1,1 +1,30 @@
-{"capital":{"A":10000,"B":10000,"C":10000},"positions":{},"sessions":[],"orders":[],"trades":[],"signals":[]}
+{
+  "capital": {
+    "A": 10000,
+    "B": 10000,
+    "C": 10000
+  },
+  "positions": {},
+  "sessions": [
+    {
+      "date": "2026-12-01",
+      "scanned": 15,
+      "errors": 0,
+      "executed": 0
+    }
+  ],
+  "orders": [],
+  "trades": [],
+  "signals": [
+    {
+      "session": "2026-12-01",
+      "portfolio": "C",
+      "ticker": "TSLA",
+      "signal": "OBSERVAR",
+      "reference_close": 420.085,
+      "stop_reference": 336.4592,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; sem execução intradiária comprovada"
+    }
+  ]
+}
