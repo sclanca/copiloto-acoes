@@ -87,11 +87,22 @@ def choose(i,portfolio):
 def run():
     DATA.mkdir(exist_ok=True)
     state=load(); reports=[]; bars={}; errors=[]
+    
     for sym in SYMS:
-                time.sleep(9)
+        time.sleep(9)
         try:
-            rows=fetch(sym); bars[sym]=rows; reports.append({'ticker':sym,**indicators(rows),'source':'Stooq daily CSV; dados gratuitos, potencialmente atrasados'})
-        except Exception as e: errors.append({'ticker':sym,'error':str(e)[:140]})
+            rows = fetch(sym)
+            bars[sym] = rows
+            reports.append({
+                'ticker': sym,
+                **indicators(rows),
+                'source': 'Twelve Data'
+            })
+        except Exception as e:
+            errors.append({
+                'ticker': sym,
+                'error': str(e)[:140]
+            })
     for erro in errors:
         print(f"ERRO {erro['ticker']}: {erro['error']}")
 
