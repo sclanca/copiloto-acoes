@@ -54,8 +54,12 @@ def run():
         try:
             rows=fetch(sym); bars[sym]=rows; reports.append({'ticker':sym,**indicators(rows),'source':'Stooq daily CSV; dados gratuitos, potencialmente atrasados'})
         except Exception as e: errors.append({'ticker':sym,'error':str(e)[:140]})
+    for erro in errors:
+        print(f"ERRO {erro['ticker']}: {erro['error']}")
+
     if not reports:
-        print('SEM DADOS: nenhuma operação efetuada'); return 2
+        print('SEM DADOS: nenhuma operação efetuada')
+        return 2
     dates={x['date'] for x in reports}
     if len(dates)!=1:
         print('DATAS INCONSISTENTES: sem execução',dates); return 2
