@@ -113,6 +113,25 @@ def run():
     if len(dates)!=1:
         print('DATAS INCONSISTENTES: sem execução',dates); return 2
     day=reports[0]['date']
+    
+    from zoneinfo import ZoneInfo
+    from datetime import date, time
+
+    agora_ny = datetime.now(ZoneInfo("America/New_York"))
+    data_dados = date.fromisoformat(day)
+
+    # Aguardar 30 minutos após o fecho regular americano.
+    hora_limite = time(16, 30)
+
+    if data_dados > agora_ny.date():
+        print("ERRO: dados com data futura:", day)
+        return 2
+
+    if data_dados == agora_ny.date():
+        if agora_ny.weekday() >= 5 or agora_ny.time() < hora_limite:
+            print("Sessão ainda não validada como fechada:", day)
+            return 0
+
     if state['sessions'] and day<=state['sessions'][-1]['date']:
         print('Sessão já processada:',day); return 0
     if len(state['sessions'])>=20:
