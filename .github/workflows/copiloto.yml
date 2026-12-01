@@ -28,8 +28,12 @@ jobs:
         with:
           python-version: '3.11'
 
+      
       - name: Executar scanner
+        env:
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
         run: python engine.py
+
 
       - name: Guardar resultados
         run: |
