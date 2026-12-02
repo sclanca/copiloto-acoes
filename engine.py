@@ -89,7 +89,7 @@ def run():
     state=load(); reports=[]; bars={}; errors=[]
     
     for sym in SYMS:
-        time.sleep(9)
+        __import__("time").sleep(9)
         try:
             rows = fetch(sym)
             bars[sym] = rows
