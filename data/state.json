@@ -5,8 +5,66 @@
     "C": 10000
   },
   "positions": {},
-  "sessions": [],
+  "sessions": [
+    {
+      "date": "2026-12-01",
+      "scanned": 15,
+      "errors": 0,
+      "executed": 0
+    }
+  ],
   "orders": [],
   "trades": [],
-  "signals": []
+  "signals": [
+    {
+      "session": "2026-12-01",
+      "portfolio": "A",
+      "ticker": "SMMT",
+      "signal": "OBSERVAR",
+      "reference_close": 23.48,
+      "stop_reference": 9.8406,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; sem execução intradiária comprovada"
+    },
+    {
+      "session": "2026-12-01",
+      "portfolio": "A",
+      "ticker": "BE",
+      "signal": "OBSERVAR",
+      "reference_close": 227.22,
+      "stop_reference": 136.1956,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; sem execução intradiária comprovada"
+    },
+    {
+      "session": "2026-12-01",
+      "portfolio": "B",
+      "ticker": "SMMT",
+      "signal": "OBSERVAR",
+      "reference_close": 23.48,
+      "stop_reference": 9.8406,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; sem execução intradiária comprovada"
+    },
+    {
+      "session": "2026-12-01",
+      "portfolio": "B",
+      "ticker": "BE",
+      "signal": "OBSERVAR",
+      "reference_close": 227.22,
+      "stop_reference": 136.1956,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; sem execução intradiária comprovada"
+    },
+    {
+      "session": "2026-12-01",
+      "portfolio": "C",
+      "ticker": "TSLA",
+      "signal": "OBSERVAR",
+      "reference_close": 424.46,
+      "stop_reference": 336.4592,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; sem execução intradiária comprovada"
+    }
+  ]
 }
