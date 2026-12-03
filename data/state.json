@@ -11,6 +11,12 @@
       "scanned": 15,
       "errors": 0,
       "executed": 0
+    },
+    {
+      "date": "2026-12-02",
+      "scanned": 15,
+      "errors": 0,
+      "executed": 0
     }
   ],
   "orders": [],
@@ -62,6 +68,36 @@
       "ticker": "TSLA",
       "signal": "OBSERVAR",
       "reference_close": 424.46,
+      "stop_reference": 336.4592,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; sem execução intradiária comprovada"
+    },
+    {
+      "session": "2026-12-02",
+      "portfolio": "B",
+      "ticker": "SMMT",
+      "signal": "OBSERVAR",
+      "reference_close": 27.69,
+      "stop_reference": 9.8406,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; sem execução intradiária comprovada"
+    },
+    {
+      "session": "2026-12-02",
+      "portfolio": "C",
+      "ticker": "AMZN",
+      "signal": "OBSERVAR",
+      "reference_close": 262.47,
+      "stop_reference": 234.7802,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; sem execução intradiária comprovada"
+    },
+    {
+      "session": "2026-12-02",
+      "portfolio": "C",
+      "ticker": "TSLA",
+      "signal": "OBSERVAR",
+      "reference_close": 424.59,
       "stop_reference": 336.4592,
       "status": "PENDENTE",
       "note": "Sinal de fecho; sem execução intradiária comprovada"
