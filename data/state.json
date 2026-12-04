@@ -17,6 +17,12 @@
       "scanned": 15,
       "errors": 0,
       "executed": 0
+    },
+    {
+      "date": "2026-12-03",
+      "scanned": 15,
+      "errors": 0,
+      "executed": 0
     }
   ],
   "orders": [],
@@ -98,6 +104,36 @@
       "ticker": "TSLA",
       "signal": "OBSERVAR",
       "reference_close": 424.59,
+      "stop_reference": 336.4592,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; sem execução intradiária comprovada"
+    },
+    {
+      "session": "2026-12-03",
+      "portfolio": "A",
+      "ticker": "RBRK",
+      "signal": "OBSERVAR",
+      "reference_close": 118.74,
+      "stop_reference": 96.4553,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; sem execução intradiária comprovada"
+    },
+    {
+      "session": "2026-12-03",
+      "portfolio": "B",
+      "ticker": "SMMT",
+      "signal": "OBSERVAR",
+      "reference_close": 28.32,
+      "stop_reference": 9.8406,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; sem execução intradiária comprovada"
+    },
+    {
+      "session": "2026-12-03",
+      "portfolio": "C",
+      "ticker": "TSLA",
+      "signal": "OBSERVAR",
+      "reference_close": 424.76,
       "stop_reference": 336.4592,
       "status": "PENDENTE",
       "note": "Sinal de fecho; sem execução intradiária comprovada"
