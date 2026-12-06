@@ -136,6 +136,12 @@ def run():
         print('Sessão já processada:',day); return 0
     if len(state['sessions'])>=20:
         print('20 sessões concluídas');return 0
+    # Ativacao experimental: apenas sinais criados DEPOIS de 06/12/2026.
+    # Processar primeiro sinais de fechos anteriores com a barra atual.
+    from simulator import simulate_session
+    activation = '2026-12-06'
+    current_bars = {symbol: rows[-1] for symbol, rows in bars.items()}
+    state = simulate_session(state, day, current_bars, activation)
     # Sinais gerados no fecho; ordens apenas elegíveis a partir da sessão seguinte.
     for p in 'ABC':
         candidates=[r for r in reports if choose(r,p)]
@@ -145,9 +151,9 @@ def run():
             stop=round(min(r['low20_prev'],r['ma20'])*0.995,4)
             if stop>=entry:continue
             state['signals'].append({'session':day,'portfolio':p,'ticker':r['ticker'],'signal':'OBSERVAR','reference_close':entry,'stop_reference':stop,'status':'PENDENTE','note':'Sinal de fecho; sem execução intradiária comprovada'})
-    state['sessions'].append({'date':day,'scanned':len(reports),'errors':len(errors),'executed':0})
+    state['sessions'].append({'date':day,'scanned':len(reports),'errors':len(errors),'executed':len([o for o in state['simulation']['orders'] if o['day']==day])})
     (DATA/'state.json').write_text(json.dumps(state,indent=2,ensure_ascii=False))
-    (DATA/'latest.json').write_text(json.dumps({'updated_utc':datetime.now(timezone.utc).isoformat(),'session':day,'status':'SCANNER DIÁRIO; SEM EXECUÇÕES AUTOMÁTICAS ATÉ VALIDAÇÃO DE OHLCV FUTURO','portfolios':state['capital'],'positions':state['positions'],'sessions':state['sessions'],'signals':state['signals'][-30:],'candidates':reports,'errors':errors,'disclaimer':'Simulação educativa. Não são ordens reais nem sinais intradiários.'},indent=2,ensure_ascii=False))
+    (DATA/'latest.json').write_text(json.dumps({'updated_utc':datetime.now(timezone.utc).isoformat(),'session':day,'status':'SCANNER DIÁRIO; SEM EXECUÇÕES AUTOMÁTICAS ATÉ VALIDAÇÃO DE OHLCV FUTURO','portfolios':state['capital'],'positions':state['simulation']['positions'],'simulation':state['simulation'],'sessions':state['sessions'],'signals':state['signals'][-30:],'candidates':reports,'errors':errors,'disclaimer':'Simulação educativa. Não são ordens reais nem sinais intradiários.'},indent=2,ensure_ascii=False))
     (ROOT/'docs'/'data').mkdir(parents=True,exist_ok=True)
     (ROOT/'docs'/'data'/'latest.json').write_text((DATA/'latest.json').read_text())
     print('Sessão',day,'ações',len(reports),'sinais',len(state['signals']));return 0
