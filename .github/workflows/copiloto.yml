@@ -38,6 +38,7 @@ jobs:
         run: python engine.py
 
       - name: Guardar resultados
+        shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -47,3 +48,4 @@ jobs:
             git push
           else
             echo "Sem novos dados para guardar"
+          fi
