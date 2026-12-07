@@ -1,3 +1,4 @@
+
 name: Copiloto de Acoes
 
 on:
@@ -28,12 +29,13 @@ jobs:
         with:
           python-version: '3.11'
 
-      
+      - name: Testar simulador
+        run: python -m unittest discover -s . -p "test_simulator.py" -v
+
       - name: Executar scanner
         env:
           TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
         run: python engine.py
-
 
       - name: Guardar resultados
         run: |
@@ -45,4 +47,3 @@ jobs:
             git push
           else
             echo "Sem novos dados para guardar"
-          fi
