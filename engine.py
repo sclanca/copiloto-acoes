@@ -84,78 +84,104 @@ def choose(i,portfolio):
     if portfolio=='B': return i['close']>i['high20_prev'] and i['rvol'] is not None and i['rvol']>=1.2 and i['macd']>i['signal']
     return i['close']>i['ma20']>i['ma50'] and 45<=i['rsi']<=65 and i['macd']>i['signal']
 
-def run():
-    DATA.mkdir(exist_ok=True)
-    state=load(); reports=[]; bars={}; errors=[]
-    
-    for sym in SYMS:
-        __import__("time").sleep(9)
-        try:
-            rows = fetch(sym)
-            bars[sym] = rows
-            reports.append({
-                'ticker': sym,
-                **indicators(rows),
-                'source': 'Twelve Data'
-            })
-        except Exception as e:
-            errors.append({
-                'ticker': sym,
-                'error': str(e)[:140]
-            })
-    for erro in errors:
-        print(f"ERRO {erro['ticker']}: {erro['error']}")
+# Datas ate 08/12 sao recuperadas apenas como observacao.
+# O simulador so pode utilizar sinais criados em sessoes posteriores.
+ACTIVATION = '2026-12-08'
 
-    if not reports:
-        print('SEM DADOS: nenhuma operação efetuada')
-        return 2
-    dates={x['date'] for x in reports}
-    if len(dates)!=1:
-        print('DATAS INCONSISTENTES: sem execução',dates); return 2
-    day=reports[0]['date']
-    
+
+def run(now_ny=None):
+    from datetime import date, time as clock_time
     from zoneinfo import ZoneInfo
-    from datetime import date, time
+    from simulator import simulate_session
 
-    agora_ny = datetime.now(ZoneInfo("America/New_York"))
-    data_dados = date.fromisoformat(day)
-
-    # Aguardar 30 minutos após o fecho regular americano.
-    hora_limite = time(16, 30)
-
-    if data_dados > agora_ny.date():
-        print("ERRO: dados com data futura:", day)
+    DATA.mkdir(exist_ok=True)
+    state = load()
+    histories = {}
+    errors = []
+    for sym in SYMS:
+        time.sleep(9)
+        try:
+            histories[sym] = fetch(sym)
+        except Exception as exc:
+            errors.append({'ticker': sym, 'error': str(exc)[:140]})
+    for err in errors:
+        print('ERRO', err['ticker'], err['error'])
+    # Nao avancar uma sessao com precos de um universo incompleto.
+    if errors or len(histories) != len(SYMS):
+        print('DADOS INCOMPLETOS: estado nao alterado')
         return 2
 
-    if data_dados == agora_ny.date():
-        if agora_ny.weekday() >= 5 or agora_ny.time() < hora_limite:
-            print("Sessão ainda não validada como fechada:", day)
-            return 0
+    now_ny = now_ny or datetime.now(ZoneInfo('America/New_York'))
+    last_done = state['sessions'][-1]['date'] if state['sessions'] else ''
+    # Intersecao garante que todas as acoes possuem uma barra na sessao.
+    common = set.intersection(*(set(r['date'] for r in rows) for rows in histories.values()))
+    pending = sorted(d for d in common if d > last_done)
+    processed = 0
+    for day in pending:
+        session_date = date.fromisoformat(day)
+        if session_date.weekday() >= 5:
+            continue
+        if session_date > now_ny.date():
+            break
+        if session_date == now_ny.date() and (now_ny.weekday() >= 5 or now_ny.time() < clock_time(16, 30)):
+            print('Sessao ainda nao validada como fechada:', day)
+            break
+        if len(state['sessions']) >= 20:
+            print('20 sessoes concluidas')
+            break
+        reports = []
+        current_bars = {}
+        for sym in SYMS:
+            history = [r for r in histories[sym] if r['date'] <= day]
+            if len(history) < 65 or history[-1]['date'] != day:
+                print('HISTORICO INSUFICIENTE para', sym, day)
+                return 2
+            current_bars[sym] = history[-1]
+            reports.append({'ticker': sym, **indicators(history), 'source': 'Twelve Data'})
 
-    if state['sessions'] and day<=state['sessions'][-1]['date']:
-        print('Sessão já processada:',day); return 0
-    if len(state['sessions'])>=20:
-        print('20 sessões concluídas');return 0
-    # Ativacao experimental: apenas sinais criados DEPOIS de 06/12/2026.
-    # Processar primeiro sinais de fechos anteriores com a barra atual.
-    from simulator import simulate_session
-    activation = '2026-12-06'
-    current_bars = {symbol: rows[-1] for symbol, rows in bars.items()}
-    state = simulate_session(state, day, current_bars, activation)
-    # Sinais gerados no fecho; ordens apenas elegíveis a partir da sessão seguinte.
-    for p in 'ABC':
-        candidates=[r for r in reports if choose(r,p)]
-        candidates.sort(key=lambda x:x['rvol'] or 0,reverse=True)
-        for r in candidates[:5]:
-            entry=round(r['close'],4)
-            stop=round(min(r['low20_prev'],r['ma20'])*0.995,4)
-            if stop>=entry:continue
-            state['signals'].append({'session':day,'portfolio':p,'ticker':r['ticker'],'signal':'OBSERVAR','reference_close':entry,'stop_reference':stop,'status':'PENDENTE','note':'Sinal de fecho; sem execução intradiária comprovada'})
-    state['sessions'].append({'date':day,'scanned':len(reports),'errors':len(errors),'executed':len([o for o in state['simulation']['orders'] if o['day']==day])})
-    (DATA/'state.json').write_text(json.dumps(state,indent=2,ensure_ascii=False))
-    (DATA/'latest.json').write_text(json.dumps({'updated_utc':datetime.now(timezone.utc).isoformat(),'session':day,'status':'SCANNER DIÁRIO; SEM EXECUÇÕES AUTOMÁTICAS ATÉ VALIDAÇÃO DE OHLCV FUTURO','portfolios':state['capital'],'positions':state['simulation']['positions'],'simulation':state['simulation'],'sessions':state['sessions'],'signals':state['signals'][-30:],'candidates':reports,'errors':errors,'disclaimer':'Simulação educativa. Não são ordens reais nem sinais intradiários.'},indent=2,ensure_ascii=False))
-    (ROOT/'docs'/'data').mkdir(parents=True,exist_ok=True)
-    (ROOT/'docs'/'data'/'latest.json').write_text((DATA/'latest.json').read_text())
-    print('Sessão',day,'ações',len(reports),'sinais',len(state['signals']));return 0
+        # Sem transacoes retroativas nas sessoes recuperadas ate 08/12.
+        if day > ACTIVATION:
+            state = simulate_session(state, day, current_bars, ACTIVATION)
+        for portfolio in 'ABC':
+            candidates = [r for r in reports if choose(r, portfolio)]
+            candidates.sort(key=lambda r: r['rvol'] or 0, reverse=True)
+            for r in candidates[:5]:
+                entry = round(r['close'], 4)
+                stop = round(min(r['low20_prev'], r['ma20']) * 0.995, 4)
+                if stop >= entry:
+                    continue
+                historic = day <= ACTIVATION
+                state['signals'].append({
+                    'session': day, 'portfolio': portfolio, 'ticker': r['ticker'],
+                    'signal': 'OBSERVAR', 'reference_close': entry,
+                    'stop_reference': stop,
+                    'status': 'HISTORICO' if historic else 'PENDENTE',
+                    'note': 'Recuperado sem execucao retroativa' if historic else 'Sinal de fecho; elegivel apenas em sessao posterior'
+                })
+        sim = state.get('simulation', {})
+        executed = sum(o['day'] == day for o in sim.get('orders', []))
+        state['sessions'].append({'date': day, 'scanned': len(reports), 'errors': 0, 'executed': executed})
+        processed += 1
+        latest = {
+            'updated_utc': datetime.now(timezone.utc).isoformat(),
+            'session': day,
+            'status': 'SIMULACAO EDUCATIVA; entradas apenas em sessoes posteriores aos sinais',
+            'portfolios': state['capital'],
+            'positions': sim.get('positions', {}),
+            'simulation': sim,
+            'sessions': state['sessions'], 'signals': state['signals'][-30:],
+            'candidates': reports, 'errors': [],
+            'disclaimer': 'Simulacao educativa. Nao sao ordens reais.'
+        }
+        (DATA / 'state.json').write_text(json.dumps(state, indent=2, ensure_ascii=False))
+        (DATA / 'latest.json').write_text(json.dumps(latest, indent=2, ensure_ascii=False))
+        (ROOT / 'docs' / 'data').mkdir(parents=True, exist_ok=True)
+        (ROOT / 'docs' / 'data' / 'latest.json').write_text((DATA / 'latest.json').read_text())
+        print('Sessao', day, 'acoes', len(reports), 'novas ordens simuladas', executed)
+    if not processed:
+        print('Sem sessoes fechadas novas para processar')
+    return 0
 
-if __name__=='__main__':raise SystemExit(run())
+
+if __name__ == '__main__':
+    raise SystemExit(run())
