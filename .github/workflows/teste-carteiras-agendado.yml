@@ -1,0 +1,41 @@
+name: Teste automatico das carteiras
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '45 23 * * 1-5'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teste-carteiras
+  cancel-in-progress: false
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Obter branch de teste
+        uses: actions/checkout@v4
+        with:
+          ref: teste-carteiras-v2
+          persist-credentials: false
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verificar sintaxe
+        run: python -m py_compile engine.py simulator.py
+
+      - name: Testar simulador
+        run: python -m unittest discover -s . -p "test_simulator.py" -v
+
+      - name: Executar scanner experimental
+        env:
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+        run: python engine.py
