@@ -4,7 +4,11 @@ from datetime import datetime, timezone
 from statistics import mean, pstdev
 ROOT=Path(__file__).parent
 DATA=ROOT/'data'
-SYMS=['AMZN','TSLA','GOOGL','MU','NVDA','CRWV','BE','RBRK','SMMT','VSAT','NIO','MSFT','META','PLTR','AVGO']
+BASE_SYMS=['AMZN','TSLA','GOOGL','MU','NVDA','CRWV','BE','RBRK','SMMT','VSAT','NIO','MSFT','META','PLTR','AVGO']
+# Lista independente: resultados do grupo NAO sao sinais ou lucros comprovados.
+CARLYLE_WATCHLIST=['CRWV','STX','ABNB','ELVN','PDD','NXPI','MRNA','DASH','DXCM']
+WATCHLIST_START='2026-12-09'
+SYMS=list(dict.fromkeys(BASE_SYMS + CARLYLE_WATCHLIST))
 START=10000.0
 
 
@@ -137,13 +141,16 @@ def run(now_ny=None):
                 print('HISTORICO INSUFICIENTE para', sym, day)
                 return 2
             current_bars[sym] = history[-1]
-            reports.append({'ticker': sym, **indicators(history), 'source': 'Twelve Data'})
+            reports.append({'ticker': sym, **indicators(history), 'source': 'Twelve Data',
+                            'watchlist_carlyle': sym in CARLYLE_WATCHLIST})
 
         # Sem transacoes retroativas nas sessoes recuperadas ate 08/12.
         if day > ACTIVATION:
             state = simulate_session(state, day, current_bars, ACTIVATION)
         for portfolio in 'ABC':
-            candidates = [r for r in reports if choose(r, portfolio)]
+            candidates = [r for r in reports
+                          if (r['ticker'] in BASE_SYMS or day >= WATCHLIST_START)
+                          and choose(r, portfolio)]
             candidates.sort(key=lambda r: r['rvol'] or 0, reverse=True)
             for r in candidates[:5]:
                 entry = round(r['close'], 4)
@@ -171,6 +178,8 @@ def run(now_ny=None):
             'simulation': sim,
             'sessions': state['sessions'], 'signals': state['signals'][-30:],
             'candidates': reports, 'errors': [],
+            'universe': {'base': BASE_SYMS, 'carlyle_watchlist': CARLYLE_WATCHLIST,
+                         'unique_tickers': len(SYMS), 'watchlist_signals_from': WATCHLIST_START},
             'disclaimer': 'Simulacao educativa. Nao sao ordens reais.'
         }
         (DATA / 'state.json').write_text(json.dumps(state, indent=2, ensure_ascii=False))
