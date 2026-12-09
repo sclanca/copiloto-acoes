@@ -35,6 +35,12 @@
       "scanned": 15,
       "errors": 0,
       "executed": 0
+    },
+    {
+      "date": "2026-12-08",
+      "scanned": 15,
+      "errors": 0,
+      "executed": 0
     }
   ],
   "orders": [],
@@ -166,6 +172,16 @@
       "ticker": "VSAT",
       "signal": "OBSERVAR",
       "reference_close": 71.58,
+      "stop_reference": 55.2523,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; sem execução intradiária comprovada"
+    },
+    {
+      "session": "2026-12-08",
+      "portfolio": "C",
+      "ticker": "VSAT",
+      "signal": "OBSERVAR",
+      "reference_close": 72.39,
       "stop_reference": 55.2523,
       "status": "PENDENTE",
       "note": "Sinal de fecho; sem execução intradiária comprovada"
