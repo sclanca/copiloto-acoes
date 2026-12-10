@@ -41,6 +41,12 @@
       "scanned": 23,
       "errors": 0,
       "executed": 0
+    },
+    {
+      "date": "2026-12-09",
+      "scanned": 23,
+      "errors": 0,
+      "executed": 0
     }
   ],
   "orders": [],
@@ -185,6 +191,40 @@
       "stop_reference": 55.2523,
       "status": "HISTORICO",
       "note": "Recuperado sem execucao retroativa"
+    },
+    {
+      "session": "2026-12-09",
+      "portfolio": "C",
+      "ticker": "ABNB",
+      "signal": "OBSERVAR",
+      "reference_close": 189.58,
+      "stop_reference": 165.17,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+    },
+    {
+      "session": "2026-12-09",
+      "portfolio": "C",
+      "ticker": "NXPI",
+      "signal": "OBSERVAR",
+      "reference_close": 262.06,
+      "stop_reference": 225.9545,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
     }
-  ]
+  ],
+  "simulation": {
+    "last_day": "2026-12-09",
+    "positions": {},
+    "trades": [],
+    "orders": [],
+    "equity": [
+      {
+        "day": "2026-12-09",
+        "A": 10000,
+        "B": 10000,
+        "C": 10000
+      }
+    ]
+  }
 }
