@@ -1,1 +1,46 @@
-<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Copiloto — Carteiras virtuais</title><style>body{font-family:system-ui;background:#0d1524;color:#edf2fa;margin:0;padding:24px;max-width:1050px;margin:auto}h1{font-size:30px}small,.muted{color:#a7b5ca}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.card{background:#18263b;padding:18px;border-radius:12px}strong{font-size:26px}table{border-collapse:collapse;width:100%;margin-top:16px}td,th{padding:10px;border-bottom:1px solid #33425a;text-align:left}th{color:#b5c6db}#warning{background:#3a2c20;padding:14px;border-radius:10px;margin:18px 0}a{color:#8fcbff}</style></head><body><h1>Copiloto de Ações</h1><p class="muted">3 carteiras virtuais · 20 sessões · Sem dinheiro real</p><div id="warning">Os dados são diários e podem estar atrasados. Sinais no fecho não equivalem a compras executadas.</div><div class="cards" id="cards"></div><h2>Última análise</h2><p id="status">A carregar...</p><h2>Sinais observados</h2><table><thead><tr><th>Data</th><th>Carteira</th><th>Ação</th><th>Referência ($)</th><th>Estado</th></tr></thead><tbody id="signals"></tbody></table><h2>Universo observado</h2><table><thead><tr><th>Ação</th><th>Fecho ($)</th><th>RSI</th><th>Volume relativo</th></tr></thead><tbody id="candidates"></tbody></table><p class="muted">Fonte de preços: Stooq (gratuita, sem garantia de disponibilidade). A plataforma não efetua transações.</p><script>async function main(){try{const r=await fetch('data/latest.json?'+Date.now());if(!r.ok)throw Error('Ainda sem relatório');const d=await r.json();document.getElementById('status').textContent=`Sessão ${d.session} · ${d.status} · ${d.updated_utc}`;document.getElementById('cards').innerHTML=Object.entries(d.portfolios).map(([k,v])=>`<div class="card">Carteira ${k}<p><strong>${Number(v).toLocaleString('pt-PT',{style:'currency',currency:'USD'})}</strong></p><small>Capital virtual sem posições executadas</small></div>`).join('');document.getElementById('signals').innerHTML=d.signals.map(x=>`<tr><td>${x.session}</td><td>${x.portfolio}</td><td>${x.ticker}</td><td>${x.reference_close}</td><td>${x.status}</td></tr>`).join('');document.getElementById('candidates').innerHTML=d.candidates.map(x=>`<tr><td>${x.ticker}</td><td>${x.close}</td><td>${x.rsi}</td><td>${x.rvol?.toFixed(2)??'—'}x</td></tr>`).join('')}catch(e){document.getElementById('status').textContent='Ainda não existem dados publicados. Execute primeiro o workflow no GitHub.'}}main()</script></body></html>
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copiloto — Carteiras virtuais</title>
+<style>
+:root{color-scheme:dark}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0d1524;color:#edf2fa;margin:0 auto;padding:24px;max-width:1100px;line-height:1.5}h1{font-size:30px;margin-bottom:4px}h2{margin-top:32px}.muted,small{color:#a7b5ca}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:#18263b;padding:18px;border-radius:12px}.card strong{font-size:24px}.card p{margin:8px 0}.card small{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.metric{background:#18263b;padding:14px;border-radius:9px}.metric b{display:block;font-size:20px}table{border-collapse:collapse;width:100%;margin-top:12px}td,th{padding:10px;border-bottom:1px solid #33425a;text-align:left}th{color:#b5c6db} .scroll{overflow-x:auto}#warning{background:#3a2c20;padding:14px;border-radius:10px;margin:18px 0}.positive{color:#85e0b0}.negative{color:#ffaaa7}a{color:#8fcbff}
+</style></head><body>
+<h1>Copiloto de Ações</h1><p class="muted">3 carteiras virtuais · Simulação educativa · Sem dinheiro real</p>
+<div id="warning">Os dados são diários e podem estar atrasados. Os sinais não equivalem a compras executadas. O painel mostra apenas o último relatório publicado.</div>
+<h2>Carteiras virtuais</h2><div class="cards" id="cards">A carregar...</div>
+<h2>Resumo da simulação</h2><div class="grid" id="summary"></div>
+<h2>Última análise</h2><p id="status">A carregar...</p>
+<h2>Posições abertas</h2><div class="scroll"><table><thead><tr><th>Carteira</th><th>Ação</th><th>Quantidade</th><th>Entrada ($)</th><th>Stop ($)</th><th>Valor ao último fecho ($)</th></tr></thead><tbody id="positions"></tbody></table></div>
+<h2>Operações fechadas</h2><div class="scroll"><table><thead><tr><th>Data</th><th>Carteira</th><th>Ação</th><th>Quantidade</th><th>Resultado ($)</th><th>Motivo</th></tr></thead><tbody id="trades"></tbody></table></div>
+<h2>Ordens simuladas</h2><div class="scroll"><table><thead><tr><th>Data</th><th>Carteira</th><th>Ação</th><th>Quantidade</th><th>Preço ($)</th><th>Estado</th></tr></thead><tbody id="orders"></tbody></table></div>
+<h2>Sinais observados</h2><div class="scroll"><table><thead><tr><th>Data</th><th>Carteira</th><th>Ação</th><th>Referência ($)</th><th>Estado</th></tr></thead><tbody id="signals"></tbody></table></div>
+<h2>Universo observado</h2><div class="scroll"><table><thead><tr><th>Ação</th><th>Fecho ($)</th><th>RSI</th><th>Volume relativo</th></tr></thead><tbody id="candidates"></tbody></table></div>
+<p class="muted">Fonte do scanner experimental: Twelve Data. O painel não efetua transações.</p>
+<script>
+const $=id=>document.getElementById(id);
+const money=x=>Number(x).toLocaleString('pt-PT',{style:'currency',currency:'USD'});
+const num=x=>Number(x).toLocaleString('pt-PT',{maximumFractionDigits:4});
+function row(cells){const tr=document.createElement('tr');for(const v of cells){const td=document.createElement('td');td.textContent=v??'—';tr.appendChild(td)}return tr}
+function fill(id,items,fn,columns){const target=$(id);target.replaceChildren();if(!items.length){const tr=row(['Sem registos']);tr.firstChild.colSpan=columns;target.appendChild(tr);return}for(const item of items)target.appendChild(row(fn(item)))}
+async function main(){try{
+ const response=await fetch('data/latest.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('Relatório indisponível');
+ const d=await response.json();const sim=d.simulation||{};const positions=Object.values(sim.positions||d.positions||{});const orders=sim.orders||[];const trades=sim.trades||[];
+ const latestEquity=(sim.equity||[]).at(-1)||{};const prices=Object.fromEntries((d.candidates||[]).map(x=>[x.ticker,Number(x.close)]));
+ $('cards').replaceChildren();for(const p of ['A','B','C']){
+  const cash=Number(d.portfolios?.[p]??10000);const ps=positions.filter(x=>x.portfolio===p);const mark=ps.reduce((s,x)=>s+Number(x.qty)*(prices[x.ticker]??Number(x.entry)),0);
+  const equity=Number.isFinite(Number(latestEquity[p]))&&latestEquity[p]!=null?Number(latestEquity[p]):cash+mark;
+  const card=document.createElement('div');card.className='card';const h=document.createElement('h3');h.textContent='Carteira '+p;card.appendChild(h);
+  const big=document.createElement('strong');big.textContent=money(equity);card.appendChild(big);
+  for(const [label,value] of [['Dinheiro disponível',cash],['Valor estimado das posições',mark],['Variação face ao capital inicial',equity-10000]]){const el=document.createElement('small');el.textContent=label+': '+money(value);card.appendChild(el)}
+  $('cards').appendChild(card);
+ }
+ const summary=[['Posições abertas',positions.length],['Ordens simuladas',orders.length],['Operações fechadas',trades.length],['Resultado realizado',money(trades.reduce((s,x)=>s+Number(x.pnl||0),0))]];
+ $('summary').replaceChildren();for(const [label,value] of summary){const el=document.createElement('div');el.className='metric';const name=document.createElement('small');name.textContent=label;const bold=document.createElement('b');bold.textContent=value;el.append(name,bold);$('summary').appendChild(el)}
+ $('status').textContent=`Sessão ${d.session||'—'} · ${d.status||'Sem estado'} · Publicado: ${d.updated_utc||'—'} · ${(d.candidates||[]).length} ações no relatório`;
+ fill('positions',positions,x=>[x.portfolio,x.ticker,x.qty,num(x.entry),num(x.stop),money(Number(x.qty)*(prices[x.ticker]??Number(x.entry)))],6);
+ fill('trades',trades,x=>[x.day,x.portfolio,x.ticker,x.qty,money(x.pnl),x.reason],6);
+ fill('orders',orders,x=>[x.day,x.portfolio,x.ticker,x.qty,num(x.price),x.status],6);
+ fill('signals',(d.signals||[]),x=>[x.session,x.portfolio,x.ticker,num(x.reference_close),x.status],5);
+ fill('candidates',(d.candidates||[]),x=>[x.ticker,num(x.close),num(x.rsi),x.rvol==null?'—':Number(x.rvol).toFixed(2)+'x'],4);
+ }catch(e){$('status').textContent='Não foi possível carregar o relatório publicado: '+e.message;$('cards').textContent='Sem dados disponíveis';}}
+main();
+</script></body></html>
