@@ -1,13 +1,27 @@
 {
-  "updated_utc": "2026-12-10T00:38:38.430189+00:00",
+  "updated_utc": "2026-12-10T00:49:44.777103+00:00",
   "session": "2026-12-09",
-  "status": "SCANNER DIÁRIO; SEM EXECUÇÕES AUTOMÁTICAS ATÉ VALIDAÇÃO DE OHLCV FUTURO",
+  "status": "SIMULACAO EDUCATIVA; entradas apenas em sessoes posteriores aos sinais",
   "portfolios": {
     "A": 10000,
     "B": 10000,
     "C": 10000
   },
   "positions": {},
+  "simulation": {
+    "last_day": "2026-12-09",
+    "positions": {},
+    "trades": [],
+    "orders": [],
+    "equity": [
+      {
+        "day": "2026-12-09",
+        "A": 10000,
+        "B": 10000,
+        "C": 10000
+      }
+    ]
+  },
   "sessions": [
     {
       "date": "2026-12-01",
@@ -41,13 +55,13 @@
     },
     {
       "date": "2026-12-08",
-      "scanned": 15,
+      "scanned": 23,
       "errors": 0,
       "executed": 0
     },
     {
       "date": "2026-12-09",
-      "scanned": 15,
+      "scanned": 23,
       "errors": 0,
       "executed": 0
     }
@@ -180,8 +194,8 @@
       "signal": "OBSERVAR",
       "reference_close": 71.58,
       "stop_reference": 55.2523,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; sem execução intradiária comprovada"
+      "status": "HISTORICO",
+      "note": "Recuperado sem execucao retroativa"
     },
     {
       "session": "2026-12-08",
@@ -190,8 +204,28 @@
       "signal": "OBSERVAR",
       "reference_close": 72.39,
       "stop_reference": 55.2523,
+      "status": "HISTORICO",
+      "note": "Recuperado sem execucao retroativa"
+    },
+    {
+      "session": "2026-12-09",
+      "portfolio": "C",
+      "ticker": "ABNB",
+      "signal": "OBSERVAR",
+      "reference_close": 189.58,
+      "stop_reference": 165.17,
       "status": "PENDENTE",
-      "note": "Sinal de fecho; sem execução intradiária comprovada"
+      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+    },
+    {
+      "session": "2026-12-09",
+      "portfolio": "C",
+      "ticker": "NXPI",
+      "signal": "OBSERVAR",
+      "reference_close": 262.06,
+      "stop_reference": 225.9545,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
     }
   ],
   "candidates": [
@@ -210,7 +244,8 @@
       "boll_lower": 245.899,
       "high20_prev": 274.87,
       "low20_prev": 235.96001,
-      "source": "Twelve Data"
+      "source": "Twelve Data",
+      "watchlist_carlyle": false
     },
     {
       "ticker": "TSLA",
@@ -227,7 +262,8 @@
       "boll_lower": 343.726,
       "high20_prev": 430.5,
       "low20_prev": 344.32999,
-      "source": "Twelve Data"
+      "source": "Twelve Data",
+      "watchlist_carlyle": false
     },
     {
       "ticker": "GOOGL",
@@ -244,7 +280,8 @@
       "boll_lower": 266.765,
       "high20_prev": 304.97,
       "low20_prev": 262.73001,
-      "source": "Twelve Data"
+      "source": "Twelve Data",
+      "watchlist_carlyle": false
     },
     {
       "ticker": "MU",
@@ -261,7 +298,8 @@
       "boll_lower": 590.39,
       "high20_prev": 827.58002,
       "low20_prev": 548.13,
-      "source": "Twelve Data"
+      "source": "Twelve Data",
+      "watchlist_carlyle": false
     },
     {
       "ticker": "NVDA",
@@ -278,7 +316,8 @@
       "boll_lower": 124.843,
       "high20_prev": 177.53999,
       "low20_prev": 124.5,
-      "source": "Twelve Data"
+      "source": "Twelve Data",
+      "watchlist_carlyle": false
     },
     {
       "ticker": "CRWV",
@@ -295,7 +334,8 @@
       "boll_lower": 38.462,
       "high20_prev": 62.025002,
       "low20_prev": 37.4,
-      "source": "Twelve Data"
+      "source": "Twelve Data",
+      "watchlist_carlyle": true
     },
     {
       "ticker": "BE",
@@ -312,7 +352,8 @@
       "boll_lower": 137.376,
       "high20_prev": 234.14999,
       "low20_prev": 136.88,
-      "source": "Twelve Data"
+      "source": "Twelve Data",
+      "watchlist_carlyle": false
     },
     {
       "ticker": "RBRK",
@@ -329,7 +370,8 @@
       "boll_lower": 99.033,
       "high20_prev": 123.65,
       "low20_prev": 96.94,
-      "source": "Twelve Data"
+      "source": "Twelve Data",
+      "watchlist_carlyle": false
     },
     {
       "ticker": "SMMT",
@@ -346,7 +388,8 @@
       "boll_lower": 2.689,
       "high20_prev": 29.15,
       "low20_prev": 9.89,
-      "source": "Twelve Data"
+      "source": "Twelve Data",
+      "watchlist_carlyle": false
     },
     {
       "ticker": "VSAT",
@@ -363,7 +406,8 @@
       "boll_lower": 56.185,
       "high20_prev": 79.63,
       "low20_prev": 55.53,
-      "source": "Twelve Data"
+      "source": "Twelve Data",
+      "watchlist_carlyle": false
     },
     {
       "ticker": "NIO",
@@ -380,7 +424,8 @@
       "boll_lower": 2.181,
       "high20_prev": 3.39,
       "low20_prev": 2.26,
-      "source": "Twelve Data"
+      "source": "Twelve Data",
+      "watchlist_carlyle": false
     },
     {
       "ticker": "MSFT",
@@ -397,7 +442,8 @@
       "boll_lower": 446.74,
       "high20_prev": 544.19,
       "low20_prev": 446.13,
-      "source": "Twelve Data"
+      "source": "Twelve Data",
+      "watchlist_carlyle": false
     },
     {
       "ticker": "META",
@@ -414,7 +460,8 @@
       "boll_lower": 576.709,
       "high20_prev": 669.29999,
       "low20_prev": 558.67999,
-      "source": "Twelve Data"
+      "source": "Twelve Data",
+      "watchlist_carlyle": false
     },
     {
       "ticker": "PLTR",
@@ -431,7 +478,8 @@
       "boll_lower": 145.587,
       "high20_prev": 187.020004,
       "low20_prev": 142.28,
-      "source": "Twelve Data"
+      "source": "Twelve Data",
+      "watchlist_carlyle": false
     },
     {
       "ticker": "AVGO",
@@ -448,9 +496,186 @@
       "boll_lower": 290.794,
       "high20_prev": 369.82001,
       "low20_prev": 278.0,
-      "source": "Twelve Data"
+      "source": "Twelve Data",
+      "watchlist_carlyle": false
+    },
+    {
+      "ticker": "STX",
+      "date": "2026-12-09",
+      "close": 537.91998,
+      "volume": 2597695.0,
+      "rvol": 0.6002973299635245,
+      "rsi": 52.6,
+      "macd": -19.537,
+      "signal": -28.597,
+      "ma20": 526.409,
+      "ma50": 624.001,
+      "boll_upper": 596.791,
+      "boll_lower": 456.028,
+      "high20_prev": 614.0,
+      "low20_prev": 432.040009,
+      "source": "Twelve Data",
+      "watchlist_carlyle": true
+    },
+    {
+      "ticker": "ABNB",
+      "date": "2026-12-09",
+      "close": 189.58,
+      "volume": 6306652.0,
+      "rvol": 1.3499477179444643,
+      "rsi": 60.91,
+      "macd": 2.943,
+      "signal": 2.207,
+      "ma20": 180.366,
+      "ma50": 174.231,
+      "boll_upper": 190.975,
+      "boll_lower": 169.757,
+      "high20_prev": 190.25999,
+      "low20_prev": 166.0,
+      "source": "Twelve Data",
+      "watchlist_carlyle": true
+    },
+    {
+      "ticker": "ELVN",
+      "date": "2026-12-09",
+      "close": 50.61,
+      "volume": 469829.0,
+      "rvol": 0.5287711163382216,
+      "rsi": 64.67,
+      "macd": 1.492,
+      "signal": 1.527,
+      "ma20": 49.91,
+      "ma50": 46.05,
+      "boll_upper": 55.031,
+      "boll_lower": 44.79,
+      "high20_prev": 55.0,
+      "low20_prev": 44.56,
+      "source": "Twelve Data",
+      "watchlist_carlyle": true
+    },
+    {
+      "ticker": "PDD",
+      "date": "2026-12-09",
+      "close": 89.12,
+      "volume": 5591700.0,
+      "rvol": 0.6309578616692845,
+      "rsi": 72.08,
+      "macd": 1.977,
+      "signal": 1.735,
+      "ma20": 84.316,
+      "ma50": 81.62,
+      "boll_upper": 92.992,
+      "boll_lower": 75.639,
+      "high20_prev": 91.39,
+      "low20_prev": 76.27,
+      "source": "Twelve Data",
+      "watchlist_carlyle": true
+    },
+    {
+      "ticker": "NXPI",
+      "date": "2026-12-09",
+      "close": 262.059998,
+      "volume": 3302598.0,
+      "rvol": 0.6926015986511185,
+      "rsi": 53.1,
+      "macd": 3.863,
+      "signal": 3.848,
+      "ma20": 258.095,
+      "ma50": 249.009,
+      "boll_upper": 281.131,
+      "boll_lower": 235.059,
+      "high20_prev": 287.14001,
+      "low20_prev": 227.089996,
+      "source": "Twelve Data",
+      "watchlist_carlyle": true
+    },
+    {
+      "ticker": "MRNA",
+      "date": "2026-12-09",
+      "close": 250.36,
+      "volume": 6290240.0,
+      "rvol": 0.686460867221271,
+      "rsi": 73.22,
+      "macd": 9.535,
+      "signal": 6.931,
+      "ma20": 230.264,
+      "ma50": 224.057,
+      "boll_upper": 271.105,
+      "boll_lower": 189.422,
+      "high20_prev": 273.0,
+      "low20_prev": 189.98,
+      "source": "Twelve Data",
+      "watchlist_carlyle": true
+    },
+    {
+      "ticker": "DASH",
+      "date": "2026-12-09",
+      "close": 172.505,
+      "volume": 3239801.0,
+      "rvol": 0.6394100093549062,
+      "rsi": 54.65,
+      "macd": -1.253,
+      "signal": -3.05,
+      "ma20": 168.769,
+      "ma50": 178.817,
+      "boll_upper": 182.443,
+      "boll_lower": 155.095,
+      "high20_prev": 181.77,
+      "low20_prev": 151.588,
+      "source": "Twelve Data",
+      "watchlist_carlyle": true
+    },
+    {
+      "ticker": "DXCM",
+      "date": "2026-12-09",
+      "close": 77.86,
+      "volume": 5218366.0,
+      "rvol": 1.0783095820861905,
+      "rsi": 43.25,
+      "macd": -1.502,
+      "signal": -0.925,
+      "ma20": 80.821,
+      "ma50": 82.258,
+      "boll_upper": 88.517,
+      "boll_lower": 73.125,
+      "high20_prev": 86.19,
+      "low20_prev": 70.040001,
+      "source": "Twelve Data",
+      "watchlist_carlyle": true
     }
   ],
   "errors": [],
-  "disclaimer": "Simulação educativa. Não são ordens reais nem sinais intradiários."
+  "universe": {
+    "base": [
+      "AMZN",
+      "TSLA",
+      "GOOGL",
+      "MU",
+      "NVDA",
+      "CRWV",
+      "BE",
+      "RBRK",
+      "SMMT",
+      "VSAT",
+      "NIO",
+      "MSFT",
+      "META",
+      "PLTR",
+      "AVGO"
+    ],
+    "carlyle_watchlist": [
+      "CRWV",
+      "STX",
+      "ABNB",
+      "ELVN",
+      "PDD",
+      "NXPI",
+      "MRNA",
+      "DASH",
+      "DXCM"
+    ],
+    "unique_tickers": 23,
+    "watchlist_signals_from": "2026-12-09"
+  },
+  "disclaimer": "Simulacao educativa. Nao sao ordens reais."
 }
