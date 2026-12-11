@@ -2,7 +2,7 @@
   "capital": {
     "A": 10000,
     "B": 10000,
-    "C": 10000
+    "C": 8474.30579997
   },
   "positions": {},
   "sessions": [
@@ -47,6 +47,12 @@
       "scanned": 23,
       "errors": 0,
       "executed": 0
+    },
+    {
+      "date": "2026-12-10",
+      "scanned": 23,
+      "errors": 0,
+      "executed": 2
     }
   ],
   "orders": [],
@@ -199,7 +205,7 @@
       "signal": "OBSERVAR",
       "reference_close": 189.58,
       "stop_reference": 165.17,
-      "status": "PENDENTE",
+      "status": "SIMULADO",
       "note": "Sinal de fecho; elegivel apenas em sessao posterior"
     },
     {
@@ -209,21 +215,85 @@
       "signal": "OBSERVAR",
       "reference_close": 262.06,
       "stop_reference": 225.9545,
+      "status": "SIMULADO",
+      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+    },
+    {
+      "session": "2026-12-10",
+      "portfolio": "C",
+      "ticker": "ABNB",
+      "signal": "OBSERVAR",
+      "reference_close": 184.07,
+      "stop_reference": 165.17,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+    },
+    {
+      "session": "2026-12-10",
+      "portfolio": "C",
+      "ticker": "PDD",
+      "signal": "OBSERVAR",
+      "reference_close": 87.46,
+      "stop_reference": 75.8886,
       "status": "PENDENTE",
       "note": "Sinal de fecho; elegivel apenas em sessao posterior"
     }
   ],
   "simulation": {
-    "last_day": "2026-12-09",
-    "positions": {},
+    "last_day": "2026-12-10",
+    "positions": {
+      "C:NXPI": {
+        "portfolio": "C",
+        "ticker": "NXPI",
+        "entry_day": "2026-12-10",
+        "entry": 257.6474,
+        "cost": 772.9422000300001,
+        "qty": 3,
+        "stop": 225.9545,
+        "held_sessions": 0
+      },
+      "C:ABNB": {
+        "portfolio": "C",
+        "ticker": "ABNB",
+        "entry_day": "2026-12-10",
+        "entry": 188.188,
+        "cost": 752.752,
+        "qty": 4,
+        "stop": 165.17,
+        "held_sessions": 0
+      }
+    },
     "trades": [],
-    "orders": [],
+    "orders": [
+      {
+        "day": "2026-12-10",
+        "portfolio": "C",
+        "ticker": "NXPI",
+        "qty": 3,
+        "price": 257.6474,
+        "status": "SIMULADA"
+      },
+      {
+        "day": "2026-12-10",
+        "portfolio": "C",
+        "ticker": "ABNB",
+        "qty": 4,
+        "price": 188.188,
+        "status": "SIMULADA"
+      }
+    ],
     "equity": [
       {
         "day": "2026-12-09",
         "A": 10000,
         "B": 10000,
         "C": 10000
+      },
+      {
+        "day": "2026-12-10",
+        "A": 10000,
+        "B": 10000,
+        "C": 9964.37
       }
     ]
   }
