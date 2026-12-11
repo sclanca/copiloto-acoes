@@ -130,9 +130,7 @@ def run(now_ny=None):
         if session_date == now_ny.date() and (now_ny.weekday() >= 5 or now_ny.time() < clock_time(16, 30)):
             print('Sessao ainda nao validada como fechada:', day)
             break
-        if len(state['sessions']) >= 20:
-            print('20 sessoes concluidas')
-            break
+        
         reports = []
         current_bars = {}
         for sym in SYMS:
