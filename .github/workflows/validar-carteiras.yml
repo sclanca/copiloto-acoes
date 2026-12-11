@@ -1,0 +1,112 @@
+
+name: Teste automatico das carteiras
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '45 23 * * 1-5'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: teste-carteiras
+  cancel-in-progress: false
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Obter branch de teste
+        uses: actions/checkout@v4
+        with:
+          ref: teste-carteiras-v2
+          persist-credentials: true
+          fetch-depth: 0
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verificar sintaxe
+        run: python -m py_compile engine.py simulator.py
+
+      - name: Testar simulador e watchlist Carlyle
+        run: python -m unittest discover -s . -p "test_*.py" -v
+
+      - name: Executar scanner experimental
+        env:
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+        run: python engine.py
+
+      - name: Guardar estado das carteiras
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/state.json data/latest.json docs/data/latest.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualizar carteiras virtuais"
+            git push origin HEAD:teste-carteiras-v2
+          else
+            echo "Sem novos dados para guardar"
+          fi
+
+      - name: Sincronizar dados com dashboard
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          p = Path("docs/data/latest.json")
+          if not p.exists():
+              raise SystemExit("ERRO: relatorio experimental em falta")
+
+          data = json.loads(p.read_text(encoding="utf-8"))
+          if not data.get("session"):
+              raise SystemExit("ERRO: sessao invalida")
+
+          print("Sessao experimental:", data["session"])
+          PY
+
+          git fetch origin main
+          git worktree add /tmp/copiloto-main origin/main
+
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          origem = Path("docs/data/latest.json")
+          destino = Path("/tmp/copiloto-main/docs/data/latest.json")
+          novo = json.loads(origem.read_text(encoding="utf-8"))
+
+          if destino.exists():
+              atual = json.loads(destino.read_text(encoding="utf-8"))
+              if atual.get("session", "") > novo["session"]:
+                  raise SystemExit(
+                      "ERRO: dashboard tem sessao mais recente"
+                  )
+
+          destino.parent.mkdir(parents=True, exist_ok=True)
+          destino.write_text(
+              json.dumps(novo, indent=2, ensure_ascii=False),
+              encoding="utf-8"
+          )
+          PY
+
+          cd /tmp/copiloto-main
+
+          git add docs/data/latest.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Sincronizar dashboard com carteiras virtuais"
+            git push origin HEAD:main
+          else
+            echo "Dashboard ja atualizado"
+          fi
