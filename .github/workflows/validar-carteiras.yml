@@ -1,0 +1,70 @@
+
+name: Validar correcoes das carteiras
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validar-carteiras
+  cancel-in-progress: false
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Obter codigo da branch de teste
+        uses: actions/checkout@v4
+        with:
+          ref: teste-carteiras-v2
+          persist-credentials: false
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verificar sintaxe
+        run: python -m py_compile engine.py simulator.py
+
+      - name: Executar testes automaticos
+        run: python -m unittest discover -s . -p "test_*.py" -v
+
+      - name: Confirmar estado das carteiras
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("data/state.json")
+
+          if not path.exists():
+              raise SystemExit("ERRO: state.json em falta")
+
+          state = json.loads(path.read_text(encoding="utf-8"))
+
+          print("Ultima sessao:", (
+              state.get("sessions", [{}])[-1].get("date", "Sem dados")
+              if state.get("sessions")
+              else "Sem dados"
+          ))
+
+          for carteira in "ABC":
+              print(
+                  "Carteira", carteira,
+                  "Saldo disponivel:",
+                  state.get("capital", {}).get(carteira)
+              )
+
+          simulation = state.get("simulation", {})
+          print("Posicoes abertas:",
+                len(simulation.get("positions", {})))
+          print("Ordens simuladas:",
+                len(simulation.get("orders", [])))
+          print("Operacoes fechadas:",
+                len(simulation.get("trades", [])))
+          PY
