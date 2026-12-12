@@ -2,7 +2,7 @@
   "capital": {
     "A": 10000,
     "B": 10000,
-    "C": 8474.30579997
+    "C": 7847.669789969999
   },
   "positions": {},
   "sessions": [
@@ -53,6 +53,12 @@
       "scanned": 23,
       "errors": 0,
       "executed": 2
+    },
+    {
+      "date": "2026-12-11",
+      "scanned": 23,
+      "errors": 0,
+      "executed": 1
     }
   ],
   "orders": [],
@@ -65,8 +71,8 @@
       "signal": "OBSERVAR",
       "reference_close": 23.48,
       "stop_reference": 9.8406,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; sem execução intradiária comprovada"
+      "status": "EXPIRADO",
+      "note": "Sinal anterior a ativacao"
     },
     {
       "session": "2026-12-01",
@@ -75,8 +81,8 @@
       "signal": "OBSERVAR",
       "reference_close": 227.22,
       "stop_reference": 136.1956,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; sem execução intradiária comprovada"
+      "status": "EXPIRADO",
+      "note": "Sinal anterior a ativacao"
     },
     {
       "session": "2026-12-01",
@@ -85,8 +91,8 @@
       "signal": "OBSERVAR",
       "reference_close": 23.48,
       "stop_reference": 9.8406,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; sem execução intradiária comprovada"
+      "status": "EXPIRADO",
+      "note": "Sinal anterior a ativacao"
     },
     {
       "session": "2026-12-01",
@@ -95,8 +101,8 @@
       "signal": "OBSERVAR",
       "reference_close": 227.22,
       "stop_reference": 136.1956,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; sem execução intradiária comprovada"
+      "status": "EXPIRADO",
+      "note": "Sinal anterior a ativacao"
     },
     {
       "session": "2026-12-01",
@@ -105,8 +111,8 @@
       "signal": "OBSERVAR",
       "reference_close": 424.46,
       "stop_reference": 336.4592,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; sem execução intradiária comprovada"
+      "status": "EXPIRADO",
+      "note": "Sinal anterior a ativacao"
     },
     {
       "session": "2026-12-02",
@@ -115,8 +121,8 @@
       "signal": "OBSERVAR",
       "reference_close": 27.69,
       "stop_reference": 9.8406,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; sem execução intradiária comprovada"
+      "status": "EXPIRADO",
+      "note": "Sinal anterior a ativacao"
     },
     {
       "session": "2026-12-02",
@@ -125,8 +131,8 @@
       "signal": "OBSERVAR",
       "reference_close": 262.47,
       "stop_reference": 234.7802,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; sem execução intradiária comprovada"
+      "status": "EXPIRADO",
+      "note": "Sinal anterior a ativacao"
     },
     {
       "session": "2026-12-02",
@@ -135,8 +141,8 @@
       "signal": "OBSERVAR",
       "reference_close": 424.59,
       "stop_reference": 336.4592,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; sem execução intradiária comprovada"
+      "status": "EXPIRADO",
+      "note": "Sinal anterior a ativacao"
     },
     {
       "session": "2026-12-03",
@@ -145,8 +151,8 @@
       "signal": "OBSERVAR",
       "reference_close": 118.74,
       "stop_reference": 96.4553,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; sem execução intradiária comprovada"
+      "status": "EXPIRADO",
+      "note": "Sinal anterior a ativacao"
     },
     {
       "session": "2026-12-03",
@@ -155,8 +161,8 @@
       "signal": "OBSERVAR",
       "reference_close": 28.32,
       "stop_reference": 9.8406,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; sem execução intradiária comprovada"
+      "status": "EXPIRADO",
+      "note": "Sinal anterior a ativacao"
     },
     {
       "session": "2026-12-03",
@@ -165,8 +171,8 @@
       "signal": "OBSERVAR",
       "reference_close": 424.76,
       "stop_reference": 336.4592,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; sem execução intradiária comprovada"
+      "status": "EXPIRADO",
+      "note": "Sinal anterior a ativacao"
     },
     {
       "session": "2026-12-04",
@@ -175,8 +181,8 @@
       "signal": "OBSERVAR",
       "reference_close": 410.65,
       "stop_reference": 336.4592,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; sem execução intradiária comprovada"
+      "status": "EXPIRADO",
+      "note": "Sinal anterior a ativacao"
     },
     {
       "session": "2026-12-07",
@@ -225,7 +231,7 @@
       "signal": "OBSERVAR",
       "reference_close": 184.07,
       "stop_reference": 165.17,
-      "status": "PENDENTE",
+      "status": "DUPLICADO",
       "note": "Sinal de fecho; elegivel apenas em sessao posterior"
     },
     {
@@ -235,12 +241,42 @@
       "signal": "OBSERVAR",
       "reference_close": 87.46,
       "stop_reference": 75.8886,
+      "status": "SIMULADO",
+      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+    },
+    {
+      "session": "2026-12-11",
+      "portfolio": "A",
+      "ticker": "AVGO",
+      "signal": "OBSERVAR",
+      "reference_close": 350.8,
+      "stop_reference": 276.61,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+    },
+    {
+      "session": "2026-12-11",
+      "portfolio": "B",
+      "ticker": "META",
+      "signal": "OBSERVAR",
+      "reference_close": 687.34,
+      "stop_reference": 555.8866,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+    },
+    {
+      "session": "2026-12-11",
+      "portfolio": "B",
+      "ticker": "PDD",
+      "signal": "OBSERVAR",
+      "reference_close": 91.52,
+      "stop_reference": 75.8886,
       "status": "PENDENTE",
       "note": "Sinal de fecho; elegivel apenas em sessao posterior"
     }
   ],
   "simulation": {
-    "last_day": "2026-12-10",
+    "last_day": "2026-12-11",
     "positions": {
       "C:NXPI": {
         "portfolio": "C",
@@ -250,7 +286,7 @@
         "cost": 772.9422000300001,
         "qty": 3,
         "stop": 225.9545,
-        "held_sessions": 0
+        "held_sessions": 1
       },
       "C:ABNB": {
         "portfolio": "C",
@@ -260,6 +296,16 @@
         "cost": 752.752,
         "qty": 4,
         "stop": 165.17,
+        "held_sessions": 1
+      },
+      "C:PDD": {
+        "portfolio": "C",
+        "ticker": "PDD",
+        "entry_day": "2026-12-11",
+        "entry": 89.51943,
+        "cost": 626.6360099999999,
+        "qty": 7,
+        "stop": 75.8886,
         "held_sessions": 0
       }
     },
@@ -280,6 +326,14 @@
         "qty": 4,
         "price": 188.188,
         "status": "SIMULADA"
+      },
+      {
+        "day": "2026-12-11",
+        "portfolio": "C",
+        "ticker": "PDD",
+        "qty": 7,
+        "price": 89.51943,
+        "status": "SIMULADA"
       }
     ],
     "equity": [
@@ -294,6 +348,12 @@
         "A": 10000,
         "B": 10000,
         "C": 9964.37
+      },
+      {
+        "day": "2026-12-11",
+        "A": 10000,
+        "B": 10000,
+        "C": 10002.75
       }
     ]
   }
