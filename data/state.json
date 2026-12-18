@@ -77,6 +77,12 @@
       "scanned": 23,
       "errors": 0,
       "executed": 0
+    },
+    {
+      "date": "2026-12-17",
+      "scanned": 23,
+      "errors": 0,
+      "executed": 0
     }
   ],
   "orders": [],
@@ -321,10 +327,40 @@
       "stop_reference": 165.17,
       "status": "DUPLICADO",
       "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+    },
+    {
+      "session": "2026-12-17",
+      "portfolio": "B",
+      "ticker": "STX",
+      "signal": "OBSERVAR",
+      "reference_close": 630.78,
+      "stop_reference": 429.8798,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+    },
+    {
+      "session": "2026-12-17",
+      "portfolio": "B",
+      "ticker": "AVGO",
+      "signal": "OBSERVAR",
+      "reference_close": 389.05,
+      "stop_reference": 276.61,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+    },
+    {
+      "session": "2026-12-17",
+      "portfolio": "B",
+      "ticker": "MU",
+      "signal": "OBSERVAR",
+      "reference_close": 859.81,
+      "stop_reference": 545.3894,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
     }
   ],
   "simulation": {
-    "last_day": "2026-12-16",
+    "last_day": "2026-12-17",
     "positions": {
       "C:NXPI": {
         "portfolio": "C",
@@ -334,7 +370,7 @@
         "cost": 772.9422000300001,
         "qty": 3,
         "stop": 225.9545,
-        "held_sessions": 4
+        "held_sessions": 5
       },
       "C:ABNB": {
         "portfolio": "C",
@@ -344,7 +380,7 @@
         "cost": 752.752,
         "qty": 4,
         "stop": 165.17,
-        "held_sessions": 4
+        "held_sessions": 5
       },
       "C:PDD": {
         "portfolio": "C",
@@ -354,7 +390,7 @@
         "cost": 626.6360099999999,
         "qty": 7,
         "stop": 75.8886,
-        "held_sessions": 3
+        "held_sessions": 4
       },
       "A:AVGO": {
         "portfolio": "A",
@@ -364,7 +400,7 @@
         "cost": 353.40303798799994,
         "qty": 1,
         "stop": 276.61,
-        "held_sessions": 2
+        "held_sessions": 3
       },
       "B:PDD": {
         "portfolio": "B",
@@ -374,7 +410,7 @@
         "cost": 626.7060799999999,
         "qty": 7,
         "stop": 75.8886,
-        "held_sessions": 2
+        "held_sessions": 3
       },
       "A:NIO": {
         "portfolio": "A",
@@ -384,7 +420,7 @@
         "cost": 589.6991099999999,
         "qty": 219,
         "stop": 2.2388,
-        "held_sessions": 1
+        "held_sessions": 2
       }
     },
     "trades": [],
@@ -474,6 +510,12 @@
         "A": 9969.46,
         "B": 9979.0,
         "C": 9940.2
+      },
+      {
+        "day": "2026-12-17",
+        "A": 10000.02,
+        "B": 9977.32,
+        "C": 9999.78
       }
     ]
   }
