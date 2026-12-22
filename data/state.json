@@ -1,7 +1,7 @@
 {
   "capital": {
-    "A": 9056.897852012,
-    "B": 9373.29392,
+    "A": 8421.954776006,
+    "B": 8898.40049099,
     "C": 7847.669789969999
   },
   "positions": {},
@@ -89,6 +89,12 @@
       "scanned": 23,
       "errors": 0,
       "executed": 0
+    },
+    {
+      "date": "2026-12-21",
+      "scanned": 23,
+      "errors": 0,
+      "executed": 5
     }
   ],
   "orders": [],
@@ -371,7 +377,7 @@
       "signal": "OBSERVAR",
       "reference_close": 264.38,
       "stop_reference": 234.7802,
-      "status": "PENDENTE",
+      "status": "SIMULADO",
       "note": "Sinal de fecho; elegivel apenas em sessao posterior"
     },
     {
@@ -381,8 +387,8 @@
       "signal": "OBSERVAR",
       "reference_close": 613.57,
       "stop_reference": 429.8798,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+      "status": "REJEITADO_RISCO",
+      "note": "Dimensao minima excede limites de risco"
     },
     {
       "session": "2026-12-18",
@@ -391,8 +397,8 @@
       "signal": "OBSERVAR",
       "reference_close": 806.37,
       "stop_reference": 545.3894,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+      "status": "REJEITADO_RISCO",
+      "note": "Dimensao minima excede limites de risco"
     },
     {
       "session": "2026-12-18",
@@ -401,7 +407,7 @@
       "signal": "OBSERVAR",
       "reference_close": 55.51,
       "stop_reference": 37.213,
-      "status": "PENDENTE",
+      "status": "SIMULADO",
       "note": "Sinal de fecho; elegivel apenas em sessao posterior"
     },
     {
@@ -411,7 +417,7 @@
       "signal": "OBSERVAR",
       "reference_close": 131.25,
       "stop_reference": 96.4553,
-      "status": "PENDENTE",
+      "status": "SIMULADO",
       "note": "Sinal de fecho; elegivel apenas em sessao posterior"
     },
     {
@@ -421,8 +427,8 @@
       "signal": "OBSERVAR",
       "reference_close": 391.05,
       "stop_reference": 276.61,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+      "status": "REJEITADO_RISCO",
+      "note": "Dimensao minima excede limites de risco"
     },
     {
       "session": "2026-12-18",
@@ -431,7 +437,7 @@
       "signal": "OBSERVAR",
       "reference_close": 204.26,
       "stop_reference": 141.5686,
-      "status": "PENDENTE",
+      "status": "SIMULADO",
       "note": "Sinal de fecho; elegivel apenas em sessao posterior"
     },
     {
@@ -441,7 +447,7 @@
       "signal": "OBSERVAR",
       "reference_close": 131.25,
       "stop_reference": 96.4553,
-      "status": "PENDENTE",
+      "status": "SIMULADO",
       "note": "Sinal de fecho; elegivel apenas em sessao posterior"
     },
     {
@@ -451,8 +457,8 @@
       "signal": "OBSERVAR",
       "reference_close": 712.46,
       "stop_reference": 555.8866,
-      "status": "PENDENTE",
-      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+      "status": "REJEITADO_RISCO",
+      "note": "Dimensao minima excede limites de risco"
     },
     {
       "session": "2026-12-18",
@@ -461,12 +467,22 @@
       "signal": "OBSERVAR",
       "reference_close": 273.59,
       "stop_reference": 225.9545,
+      "status": "DUPLICADO",
+      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+    },
+    {
+      "session": "2026-12-21",
+      "portfolio": "C",
+      "ticker": "NXPI",
+      "signal": "OBSERVAR",
+      "reference_close": 272.35,
+      "stop_reference": 225.9545,
       "status": "PENDENTE",
       "note": "Sinal de fecho; elegivel apenas em sessao posterior"
     }
   ],
   "simulation": {
-    "last_day": "2026-12-18",
+    "last_day": "2026-12-21",
     "positions": {
       "C:NXPI": {
         "portfolio": "C",
@@ -476,7 +492,7 @@
         "cost": 772.9422000300001,
         "qty": 3,
         "stop": 225.9545,
-        "held_sessions": 6
+        "held_sessions": 7
       },
       "C:ABNB": {
         "portfolio": "C",
@@ -486,7 +502,7 @@
         "cost": 752.752,
         "qty": 4,
         "stop": 165.17,
-        "held_sessions": 6
+        "held_sessions": 7
       },
       "C:PDD": {
         "portfolio": "C",
@@ -496,17 +512,7 @@
         "cost": 626.6360099999999,
         "qty": 7,
         "stop": 75.8886,
-        "held_sessions": 5
-      },
-      "A:AVGO": {
-        "portfolio": "A",
-        "ticker": "AVGO",
-        "entry_day": "2026-12-14",
-        "entry": 353.403038,
-        "cost": 353.40303798799994,
-        "qty": 1,
-        "stop": 276.61,
-        "held_sessions": 4
+        "held_sessions": 6
       },
       "B:PDD": {
         "portfolio": "B",
@@ -516,7 +522,7 @@
         "cost": 626.7060799999999,
         "qty": 7,
         "stop": 75.8886,
-        "held_sessions": 4
+        "held_sessions": 5
       },
       "A:NIO": {
         "portfolio": "A",
@@ -526,10 +532,72 @@
         "cost": 589.6991099999999,
         "qty": 219,
         "stop": 2.2388,
-        "held_sessions": 3
+        "held_sessions": 4
+      },
+      "A:RBRK": {
+        "portfolio": "A",
+        "ticker": "RBRK",
+        "entry_day": "2026-12-21",
+        "entry": 134.134,
+        "cost": 268.268,
+        "qty": 2,
+        "stop": 96.4553,
+        "held_sessions": 0
+      },
+      "A:CRWV": {
+        "portfolio": "A",
+        "ticker": "CRWV",
+        "entry_day": "2026-12-21",
+        "entry": 57.352295,
+        "cost": 229.40918,
+        "qty": 4,
+        "stop": 37.213,
+        "held_sessions": 0
+      },
+      "A:AMZN": {
+        "portfolio": "A",
+        "ticker": "AMZN",
+        "entry_day": "2026-12-21",
+        "entry": 268.328058,
+        "cost": 536.6561159959999,
+        "qty": 2,
+        "stop": 234.7802,
+        "held_sessions": 0
+      },
+      "B:RBRK": {
+        "portfolio": "B",
+        "ticker": "RBRK",
+        "entry_day": "2026-12-21",
+        "entry": 134.134,
+        "cost": 268.268,
+        "qty": 2,
+        "stop": 96.4553,
+        "held_sessions": 0
+      },
+      "B:PLTR": {
+        "portfolio": "B",
+        "ticker": "PLTR",
+        "entry_day": "2026-12-21",
+        "entry": 206.625429,
+        "cost": 206.62542900999998,
+        "qty": 1,
+        "stop": 141.5686,
+        "held_sessions": 0
       }
     },
-    "trades": [],
+    "trades": [
+      {
+        "day": "2026-12-21",
+        "ticker": "AVGO",
+        "portfolio": "A",
+        "entry_day": "2026-12-14",
+        "qty": 1,
+        "entry": 353.403038,
+        "exit": 399.39022,
+        "pnl": 45.9872,
+        "reason": "HORIZONTE"
+      }
+    ],
     "orders": [
       {
         "day": "2026-12-10",
@@ -577,6 +645,46 @@
         "ticker": "NIO",
         "qty": 219,
         "price": 2.69269,
+        "status": "SIMULADA"
+      },
+      {
+        "day": "2026-12-21",
+        "portfolio": "A",
+        "ticker": "RBRK",
+        "qty": 2,
+        "price": 134.134,
+        "status": "SIMULADA"
+      },
+      {
+        "day": "2026-12-21",
+        "portfolio": "A",
+        "ticker": "CRWV",
+        "qty": 4,
+        "price": 57.352295,
+        "status": "SIMULADA"
+      },
+      {
+        "day": "2026-12-21",
+        "portfolio": "A",
+        "ticker": "AMZN",
+        "qty": 2,
+        "price": 268.328058,
+        "status": "SIMULADA"
+      },
+      {
+        "day": "2026-12-21",
+        "portfolio": "B",
+        "ticker": "RBRK",
+        "qty": 2,
+        "price": 134.134,
+        "status": "SIMULADA"
+      },
+      {
+        "day": "2026-12-21",
+        "portfolio": "B",
+        "ticker": "PLTR",
+        "qty": 1,
+        "price": 206.625429,
         "status": "SIMULADA"
       }
     ],
@@ -628,6 +736,12 @@
         "A": 10032.68,
         "B": 9985.86,
         "C": 10018.49
+      },
+      {
+        "day": "2026-12-21",
+        "A": 10061.68,
+        "B": 9998.42,
+        "C": 10019.62
       }
     ]
   }
