@@ -1,6 +1,6 @@
 {
   "capital": {
-    "A": 8421.954776006,
+    "A": 9023.602526006,
     "B": 8898.40049099,
     "C": 7847.669789969999
   },
@@ -95,6 +95,12 @@
       "scanned": 23,
       "errors": 0,
       "executed": 5
+    },
+    {
+      "date": "2026-12-22",
+      "scanned": 23,
+      "errors": 0,
+      "executed": 0
     }
   ],
   "orders": [],
@@ -477,12 +483,32 @@
       "signal": "OBSERVAR",
       "reference_close": 272.35,
       "stop_reference": 225.9545,
+      "status": "DUPLICADO",
+      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+    },
+    {
+      "session": "2026-12-22",
+      "portfolio": "C",
+      "ticker": "AMZN",
+      "signal": "OBSERVAR",
+      "reference_close": 272.83,
+      "stop_reference": 234.7802,
+      "status": "PENDENTE",
+      "note": "Sinal de fecho; elegivel apenas em sessao posterior"
+    },
+    {
+      "session": "2026-12-22",
+      "portfolio": "C",
+      "ticker": "NXPI",
+      "signal": "OBSERVAR",
+      "reference_close": 265.04,
+      "stop_reference": 225.9545,
       "status": "PENDENTE",
       "note": "Sinal de fecho; elegivel apenas em sessao posterior"
     }
   ],
   "simulation": {
-    "last_day": "2026-12-21",
+    "last_day": "2026-12-22",
     "positions": {
       "C:NXPI": {
         "portfolio": "C",
@@ -492,7 +518,7 @@
         "cost": 772.9422000300001,
         "qty": 3,
         "stop": 225.9545,
-        "held_sessions": 7
+        "held_sessions": 8
       },
       "C:ABNB": {
         "portfolio": "C",
@@ -502,7 +528,7 @@
         "cost": 752.752,
         "qty": 4,
         "stop": 165.17,
-        "held_sessions": 7
+        "held_sessions": 8
       },
       "C:PDD": {
         "portfolio": "C",
@@ -512,7 +538,7 @@
         "cost": 626.6360099999999,
         "qty": 7,
         "stop": 75.8886,
-        "held_sessions": 6
+        "held_sessions": 7
       },
       "B:PDD": {
         "portfolio": "B",
@@ -522,17 +548,7 @@
         "cost": 626.7060799999999,
         "qty": 7,
         "stop": 75.8886,
-        "held_sessions": 5
-      },
-      "A:NIO": {
-        "portfolio": "A",
-        "ticker": "NIO",
-        "entry_day": "2026-12-15",
-        "entry": 2.69269,
-        "cost": 589.6991099999999,
-        "qty": 219,
-        "stop": 2.2388,
-        "held_sessions": 4
+        "held_sessions": 6
       },
       "A:RBRK": {
         "portfolio": "A",
@@ -542,7 +558,7 @@
         "cost": 268.268,
         "qty": 2,
         "stop": 96.4553,
-        "held_sessions": 0
+        "held_sessions": 1
       },
       "A:CRWV": {
         "portfolio": "A",
@@ -552,7 +568,7 @@
         "cost": 229.40918,
         "qty": 4,
         "stop": 37.213,
-        "held_sessions": 0
+        "held_sessions": 1
       },
       "A:AMZN": {
         "portfolio": "A",
@@ -562,7 +578,7 @@
         "cost": 536.6561159959999,
         "qty": 2,
         "stop": 234.7802,
-        "held_sessions": 0
+        "held_sessions": 1
       },
       "B:RBRK": {
         "portfolio": "B",
@@ -572,7 +588,7 @@
         "cost": 268.268,
         "qty": 2,
         "stop": 96.4553,
-        "held_sessions": 0
+        "held_sessions": 1
       },
       "B:PLTR": {
         "portfolio": "B",
@@ -582,7 +598,7 @@
         "cost": 206.62542900999998,
         "qty": 1,
         "stop": 141.5686,
-        "held_sessions": 0
+        "held_sessions": 1
       }
     },
     "trades": [
@@ -595,6 +611,17 @@
         "entry": 353.403038,
         "exit": 399.39022,
         "pnl": 45.9872,
+        "reason": "HORIZONTE"
+      },
+      {
+        "day": "2026-12-22",
+        "ticker": "NIO",
+        "portfolio": "A",
+        "entry_day": "2026-12-15",
+        "qty": 219,
+        "entry": 2.69269,
+        "exit": 2.74725,
+        "pnl": 11.9486,
         "reason": "HORIZONTE"
       }
     ],
@@ -742,6 +769,12 @@
         "A": 10061.68,
         "B": 9998.42,
         "C": 10019.62
+      },
+      {
+        "day": "2026-12-22",
+        "A": 10059.08,
+        "B": 10010.2,
+        "C": 10006.54
       }
     ]
   }
